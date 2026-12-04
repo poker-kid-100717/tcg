@@ -26,11 +26,14 @@ public record CardSummary(
     string SetName,
     decimal? MarketPrice,
     string? PriceVariant,
-    string? TcgplayerUrl)
+    string? TcgplayerUrl,
+    // When the price source last updated this card's prices, so clients can tell current prices from stale ones.
+    DateOnly? PricesUpdated = null)
 {
     public static CardSummary From(TcgCard card) => new(
         card.Id, card.Name, card.Number, card.Rarity, card.Images?.Small, card.Set.Id, card.Set.Name,
-        Prices.HeadlinePrice(card.Tcgplayer?.Prices), Prices.HeadlineVariant(card.Tcgplayer?.Prices), card.Tcgplayer?.Url);
+        Prices.HeadlinePrice(card.Tcgplayer?.Prices), Prices.HeadlineVariant(card.Tcgplayer?.Prices), card.Tcgplayer?.Url,
+        card.Tcgplayer?.Updated);
 }
 
 public record SetStats(int CardCount, int PricedCount, decimal TotalMarketValue, CardSummary? MostValuable);

@@ -26,6 +26,7 @@ const UnsubscribePage = lazy(() => import('./pages/UnsubscribePage'));
 const TermsPage = lazy(() => import('./pages/TermsPage'));
 const FairPricePage = lazy(() => import('./pages/FairPricePage'));
 const PrivacyPage = lazy(() => import('./pages/PrivacyPage'));
+const ChecklistPage = lazy(() => import('./pages/ChecklistPage'));
 
 export default function App() {
   return (
@@ -36,6 +37,8 @@ export default function App() {
             <Route index element={<HomePage />} />
             <Route path="sets" element={<SetsPage />} />
             <Route path="sets/:setId" element={<SetPage />} />
+            <Route path="checklist" element={<ChecklistPage />} />
+            <Route path="checklist/:setId" element={<ChecklistPage />} />
             <Route path="cards/:cardId" element={<CardPage />} />
             <Route path="search" element={<SearchPage />} />
             <Route path="market" element={<MarketPage />} />

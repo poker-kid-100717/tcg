@@ -22,6 +22,8 @@ export interface CardSummary {
   marketPrice: number | null;
   priceVariant: string | null;
   tcgplayerUrl: string | null;
+  /** Date the price source last updated this card's prices (YYYY-MM-DD); absent from older API builds. */
+  pricesUpdated?: string | null;
 }
 
 export interface SetDetail {
